@@ -19,9 +19,16 @@
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
       <span>{{site_name}}</span>
     </a>
-    <nav class="site-nav" aria-label="Primary">
-      {{nav}}
-    </nav>
+    <div class="menu" data-menu>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span>Menu</span>
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <nav class="menu-panel" id="site-menu" aria-label="Pages" hidden>
+        <p class="menu-title">Pages</p>
+        {{nav}}
+      </nav>
+    </div>
   </header>
 
   <main id="main">
