@@ -1,0 +1,26 @@
+{
+  "site_name": "MyFileHub",
+  "tagline": "One hub for every file",
+  "pages": [
+    {
+      "file": "index.html",
+      "label": "Home",
+      "title": "MyFileHub",
+      "description": "MyFileHub keeps documents, photos and shared folders in one organized place, with search, version history and private sharing.",
+      "content": "home.html"
+    },
+    {
+      "file": "profiles.html",
+      "label": "Profiles",
+      "title": "Profiles",
+      "description": "Profiles of the people who use MyFileHub, with roles, linked files and masked identifiers.",
+      "content": "profiles.html"
+    }
+  ],
+  "footer_links": [
+    {"label": "Profiles", "href": "profiles.html"},
+    {"label": "Privacy", "href": "#"},
+    {"label": "Terms", "href": "#"},
+    {"label": "Support", "href": "#"}
+  ]
+}

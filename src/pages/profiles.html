@@ -1,0 +1,70 @@
+    <header class="page-head">
+      <div>
+        <p class="eyebrow">Profiles</p>
+        <h1>People and their files</h1>
+        <p class="lead">Each card shows a person's role, linked files and notes. Identifiers stay masked until you reveal them.</p>
+      </div>
+      <p class="notice">Example data only. All names and numbers are fictional.</p>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.9-4 4-6 8-6s7.1 2 8 6"/></svg></span><div><strong>3</strong><span>People</span></div></div>
+      <div class="stat"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4"/></svg></span><div><strong>43</strong><span>Linked files</span></div></div>
+      <div class="stat"><span class="ico"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><strong>5</strong><span>Active share links</span></div></div>
+    </div>
+
+    <div class="toolbar">
+      <label class="search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+        <input id="people-search" type="search" placeholder="Search by name, role or city" aria-label="Search profiles">
+      </label>
+      <span class="count" id="people-count" aria-live="polite">3 people</span>
+    </div>
+
+    <div class="people">
+      <article class="pcard">
+        <div class="who">
+          <div class="avatar" aria-hidden="true">AV</div>
+          <div><h2>Asha Verma</h2><p class="role">Project lead · Kanpur</p><span class="badge">Admin</span></div>
+        </div>
+        <dl>
+          <dt>Aadhaar</dt><dd><span class="mono" data-value="XXXX XXXX 4821" data-mask="XXXX XXXX ••••">XXXX XXXX ••••</span><button class="reveal" type="button" aria-pressed="false">Reveal</button></dd>
+          <dt>Phone</dt><dd><span class="mono" data-value="+91 98XXX 10452" data-mask="+91 •••••• ••••">+91 •••••• ••••</span><button class="reveal" type="button" aria-pressed="false">Reveal</button></dd>
+          <dt>Email</dt><dd>asha.verma@example.com</dd>
+        </dl>
+        <div class="files"><span>Contract-2027.pdf</span><span>Team-photo.jpg</span></div>
+        <p class="note">Approved the Q1 budget review. Prefers email for updates.</p>
+        <p class="foot">Last active today · 12 files</p>
+      </article>
+
+      <article class="pcard">
+        <div class="who">
+          <div class="avatar" aria-hidden="true">RS</div>
+          <div><h2>Rohan Sharma</h2><p class="role">Designer · Lucknow</p><span class="badge">Editor</span></div>
+        </div>
+        <dl>
+          <dt>Aadhaar</dt><dd><span class="mono" data-value="XXXX XXXX 1190" data-mask="XXXX XXXX ••••">XXXX XXXX ••••</span><button class="reveal" type="button" aria-pressed="false">Reveal</button></dd>
+          <dt>Phone</dt><dd><span class="mono" data-value="+91 77XXX 20391" data-mask="+91 •••••• ••••">+91 •••••• ••••</span><button class="reveal" type="button" aria-pressed="false">Reveal</button></dd>
+          <dt>Email</dt><dd>rohan.s@example.com</dd>
+        </dl>
+        <div class="files"><span>Brand-kit.zip</span><span>Logo-v4.svg</span></div>
+        <p class="note">Owns the brand refresh. Review feedback due Friday.</p>
+        <p class="foot">Last active yesterday · 27 files</p>
+      </article>
+
+      <article class="pcard">
+        <div class="who">
+          <div class="avatar" aria-hidden="true">MK</div>
+          <div><h2>Meera Kapoor</h2><p class="role">Finance analyst · Delhi</p><span class="badge badge-muted">Viewer</span></div>
+        </div>
+        <dl>
+          <dt>Aadhaar</dt><dd><span class="mono" data-value="XXXX XXXX 7735" data-mask="XXXX XXXX ••••">XXXX XXXX ••••</span><button class="reveal" type="button" aria-pressed="false">Reveal</button></dd>
+          <dt>Phone</dt><dd><span class="mono" data-value="+91 90XXX 44018" data-mask="+91 •••••• ••••">+91 •••••• ••••</span><button class="reveal" type="button" aria-pressed="false">Reveal</button></dd>
+          <dt>Email</dt><dd>meera.k@example.com</dd>
+        </dl>
+        <div class="files"><span>Budget-2027.xlsx</span></div>
+        <p class="note">Read-only access. Requested access to the audit folder.</p>
+        <p class="foot">Last active 3 days ago · 4 files</p>
+      </article>
+    </div>
+    <div class="empty" id="people-empty">No one matches that search. Try a name, role or city.</div>
