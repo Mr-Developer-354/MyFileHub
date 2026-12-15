@@ -27,12 +27,8 @@ def nav_html(current_file):
         if page.get("hidden_from_nav"):
             continue
         current = ' aria-current="page"' if page["file"] == current_file else ""
-        links.append(
-            f'<a class="menu-link" href="{page["file"]}"{current}>'
-            f'<span>{page["label"]}</span>'
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>'
-        )
-    return "\n        ".join(links)
+        links.append(f'<a href="{page["file"]}"{current}>{page["label"]}</a>')
+    return "\n      ".join(links)
 
 
 def footer_html():
