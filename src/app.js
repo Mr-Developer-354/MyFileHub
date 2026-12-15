@@ -32,3 +32,29 @@ document.querySelectorAll('.reveal').forEach(function (btn) {
   input.addEventListener('input', apply);
   apply();
 })();
+
+// 3. Site menu: open and close the page list.
+(function () {
+  var menu = document.querySelector('[data-menu]');
+  if (!menu) return;
+  var btn = menu.querySelector('.menu-toggle');
+  var panel = menu.querySelector('.menu-panel');
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setOpen(panel.hidden);
+  });
+  document.addEventListener('click', function (e) {
+    if (!menu.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+  setOpen(false);
+})();
