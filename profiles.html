@@ -1,0 +1,131 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>MyFileHub profiles</title>
+<meta name="claude:search" content="Profile card page for MyFileHub showing sample people with role, masked ID, contact details that reveal on click, linked files and notes. Uses fictional example data. Teal and amber design with light and dark themes.">
+<style>
+/* Layout: a header, then a responsive grid of profile cards. Identifiers stay masked until revealed. */
+:root{
+  --bg:#f4f7f5;--surface:#ffffff;--ink:#0d2b2a;--muted:#4f6b68;--line:#d5e2de;
+  --teal:#0f766e;--teal-soft:#d7efeb;--amber:#f59e0b;--amber-ink:#7a4a00;
+  --shadow:0 18px 40px -26px rgba(13,43,42,.35);
+  color-scheme:light;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#081816;--surface:#0f2624;--ink:#e8f5f1;--muted:#9bbcb5;--line:#1f3f3b;
+    --teal:#5eead4;--teal-soft:#123b37;--amber:#fbbf24;--amber-ink:#fde68a;
+    --shadow:0 18px 40px -26px rgba(0,0,0,.7);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#081816;--surface:#0f2624;--ink:#e8f5f1;--muted:#9bbcb5;--line:#1f3f3b;
+  --teal:#5eead4;--teal-soft:#123b37;--amber:#fbbf24;--amber-ink:#fde68a;
+  --shadow:0 18px 40px -26px rgba(0,0,0,.7);color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14.5px/1.55 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 48px}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.25rem;font-weight:700}
+p{margin:0}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end;margin-bottom:28px}
+.head p{color:var(--muted);margin-top:10px;max-width:52ch}
+.notice{font-size:12.5px;color:var(--amber-ink);background:#fde68a2e;border:1px solid #fde68a80;border-radius:12px;padding:10px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.who{display:flex;gap:14px;align-items:center}
+.avatar{width:56px;height:56px;border-radius:16px;background:var(--teal);color:#f2fffb;display:grid;place-items:center;font:800 18px var(--display);flex:none}
+.who h2{overflow-wrap:anywhere}
+.role{font-size:13px;color:var(--muted)}
+.badge{display:inline-block;margin-top:6px;font:600 11px var(--body);padding:3px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;margin:0;padding:14px 0;border-block:1px solid var(--line)}
+dt{color:var(--muted);font-size:12.5px}
+dd{margin:0;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono);font-size:13px}
+.reveal{margin-left:8px;font:600 12px var(--body);padding:3px 9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.reveal:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.files{display:flex;flex-wrap:wrap;gap:8px}
+.files span{font:500 12px var(--mono);padding:5px 9px;border-radius:9px;background:var(--bg);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--muted)}
+.foot{font-size:12px;color:var(--muted);margin-top:auto}
+@media (prefers-reduced-motion: no-preference){.card{transition:transform .2s ease}.card:hover{transform:translateY(-2px)}}
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <div>
+      <p class="eyebrow">Profiles</p>
+      <h1 style="margin-top:12px">People and their files</h1>
+      <p>Each card shows a person's role, linked files and notes. Identifiers stay masked until you reveal them.</p>
+    </div>
+    <p class="notice">Example data only. All names and numbers are fictional.</p>
+  </header>
+
+  <main class="grid">
+    <article class="card">
+      <div class="who">
+        <div class="avatar" aria-hidden="true">AV</div>
+        <div><h2>Asha Verma</h2><p class="role">Project lead</p><span class="badge">Admin</span></div>
+      </div>
+      <dl>
+        <dt>Aadhaar</dt><dd><span class="mono" data-value="XXXX XXXX 4821" data-mask="XXXX XXXX ••••">XXXX XXXX ••••</span><button class="reveal" type="button">Reveal</button></dd>
+        <dt>Phone</dt><dd><span class="mono" data-value="+91 98XXX 10452" data-mask="+91 •••••• ••••">+91 •••••• ••••</span><button class="reveal" type="button">Reveal</button></dd>
+        <dt>Email</dt><dd>asha.verma@example.com</dd>
+        <dt>City</dt><dd>Kanpur</dd>
+      </dl>
+      <div class="files"><span>Contract-2027.pdf</span><span>Team-photo.jpg</span></div>
+      <p class="note">Approved the Q1 budget review. Prefers email for updates.</p>
+      <p class="foot">Last active today · 12 files</p>
+    </article>
+
+    <article class="card">
+      <div class="who">
+        <div class="avatar" aria-hidden="true">RS</div>
+        <div><h2>Rohan Sharma</h2><p class="role">Designer</p><span class="badge">Editor</span></div>
+      </div>
+      <dl>
+        <dt>Aadhaar</dt><dd><span class="mono" data-value="XXXX XXXX 1190" data-mask="XXXX XXXX ••••">XXXX XXXX ••••</span><button class="reveal" type="button">Reveal</button></dd>
+        <dt>Phone</dt><dd><span class="mono" data-value="+91 77XXX 20391" data-mask="+91 •••••• ••••">+91 •••••• ••••</span><button class="reveal" type="button">Reveal</button></dd>
+        <dt>Email</dt><dd>rohan.s@example.com</dd>
+        <dt>City</dt><dd>Lucknow</dd>
+      </dl>
+      <div class="files"><span>Brand-kit.zip</span><span>Logo-v4.svg</span></div>
+      <p class="note">Owns the brand refresh. Review feedback due Friday.</p>
+      <p class="foot">Last active yesterday · 27 files</p>
+    </article>
+
+    <article class="card">
+      <div class="who">
+        <div class="avatar" aria-hidden="true">MK</div>
+        <div><h2>Meera Kapoor</h2><p class="role">Finance analyst</p><span class="badge">Viewer</span></div>
+      </div>
+      <dl>
+        <dt>Aadhaar</dt><dd><span class="mono" data-value="XXXX XXXX 7735" data-mask="XXXX XXXX ••••">XXXX XXXX ••••</span><button class="reveal" type="button">Reveal</button></dd>
+        <dt>Phone</dt><dd><span class="mono" data-value="+91 90XXX 44018" data-mask="+91 •••••• ••••">+91 •••••• ••••</span><button class="reveal" type="button">Reveal</button></dd>
+        <dt>Email</dt><dd>meera.k@example.com</dd>
+        <dt>City</dt><dd>Delhi</dd>
+      </dl>
+      <div class="files"><span>Budget-2027.xlsx</span></div>
+      <p class="note">Read-only access. Requested access to the audit folder.</p>
+      <p class="foot">Last active 3 days ago · 4 files</p>
+    </article>
+  </main>
+</div>
+
+<script>
+/* Each reveal button swaps a masked identifier for its example value and back. */
+document.querySelectorAll('.reveal').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var span = btn.parentElement.querySelector('[data-value]');
+    var shown = btn.getAttribute('aria-pressed') === 'true';
+    span.textContent = shown ? span.dataset.mask : span.dataset.value;
+    btn.textContent = shown ? 'Reveal' : 'Hide';
+    btn.setAttribute('aria-pressed', String(!shown));
+  });
+});
+</script>
