@@ -14,13 +14,26 @@
       "label": "Profiles",
       "title": "Profiles",
       "description": "Profiles of the people who use MyFileHub, with roles, linked files and masked identifiers.",
-      "content": "profiles.html"
+      "content": "profiles.html",
+      "header_extra": "people-search.html"
     }
   ],
   "footer_links": [
-    {"label": "Profiles", "href": "profiles.html"},
-    {"label": "Privacy", "href": "#"},
-    {"label": "Terms", "href": "#"},
-    {"label": "Support", "href": "#"}
+    {
+      "label": "Profiles",
+      "href": "profiles.html"
+    },
+    {
+      "label": "Privacy",
+      "href": "#"
+    },
+    {
+      "label": "Terms",
+      "href": "#"
+    },
+    {
+      "label": "Support",
+      "href": "#"
+    }
   ]
 }

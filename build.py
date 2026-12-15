@@ -42,11 +42,14 @@ def title_for(page):
 
 for page in config["pages"]:
     content = (SRC / "pages" / page["content"]).read_text(encoding="utf-8")
+    extra = page.get("header_extra")
+    extra_html = (SRC / "partials" / extra).read_text(encoding="utf-8").rstrip() if extra else ""
     out = (layout
            .replace("{{title}}", title_for(page))
            .replace("{{description}}", page["description"])
            .replace("{{site_name}}", site)
            .replace("{{nav}}", nav_html(page["file"]))
+           .replace("{{header_extra}}", extra_html)
            .replace("{{footer}}", footer_html())
            .replace("{{content}}", content.rstrip()))
     (ROOT / page["file"]).write_text(out, encoding="utf-8")
