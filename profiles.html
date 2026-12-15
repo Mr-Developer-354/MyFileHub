@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Profiles · MyFileHub</title>
-<meta name="description" content="Profiles of people and the files linked to them, with masked identifiers.">
+<meta name="description" content="Profiles of the people who use MyFileHub, with their role, linked files and masked identifiers.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230f766e%27/%3E%3Cpath d=%27M8 11a3 3 0 0 1 3-3h5l2 2h3a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z%27 fill=%27%23fbbf24%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,83 +14,101 @@
 <body>
 <div class="wrap">
   <header class="top">
-  <a class="brand" href="index.html" aria-label="MyFileHub home">
-    <span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
-    MyFileHub
-  </a>
-  <nav class="nav" aria-label="Primary">
-    <a href="index.html">Home</a>
-    <a href="features.html">Features</a>
-    <a href="how-it-works.html">How it works</a>
-    <a href="browse.html">Browse</a>
-    <a href="profiles.html">Profiles</a>
-  </nav>
-</header>
-  <header class="head">
-    <div>
-      <div class="title-row">
-        <span class="head-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.9-4 4-6 8-6s7.1 2 8 6"/></svg></span>
-        <div><p class="eyebrow">Profiles</p>
-        <h1 style="margin-top:10px">People and their files</h1></div>
-      </div>
-      <p>Each card shows a person's role, linked files and notes. Identifiers stay masked until you reveal them.</p>
-    </div>
-    <p class="notice">Example data only. All names and numbers are fictional.</p>
+    <a class="brand" href="index.html" aria-label="MyFileHub home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+      MyFileHub
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="profiles.html">Profiles</a>
+    </nav>
   </header>
 
-  <main class="grid">
-    <article class="pcard">
-      <div class="who">
-        <div class="avatar" aria-hidden="true">AV</div>
-        <div><h2>Asha Verma</h2><p class="role">Project lead</p><span class="badge">Admin</span></div>
+  <main>
+    <div class="page-head">
+      <div>
+        <div class="title-row">
+          <span class="head-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.9-4 4-6 8-6s7.1 2 8 6"/></svg></span>
+          <div>
+            <p class="eyebrow">Profiles</p>
+            <h1>People and their files</h1>
+          </div>
+        </div>
+        <p class="sub">Each card shows a person's role, linked files and notes. Identifiers stay masked until you reveal them.</p>
       </div>
-      <dl>
-        <dt>Aadhaar</dt><dd><span class="mono" data-value="XXXX XXXX 4821" data-mask="XXXX XXXX ••••">XXXX XXXX ••••</span><button class="reveal" type="button">Reveal</button></dd>
-        <dt>Phone</dt><dd><span class="mono" data-value="+91 98XXX 10452" data-mask="+91 •••••• ••••">+91 •••••• ••••</span><button class="reveal" type="button">Reveal</button></dd>
-        <dt>Email</dt><dd>asha.verma@example.com</dd>
-        <dt>City</dt><dd>Kanpur</dd>
-      </dl>
-      <div class="files"><span>Contract-2027.pdf</span><span>Team-photo.jpg</span></div>
-      <p class="note">Approved the Q1 budget review. Prefers email for updates.</p>
-      <p class="foot">Last active today · 12 files</p>
-    </article>
+      <p class="notice">Example data only. All names and numbers are fictional.</p>
+    </div>
 
-    <article class="pcard">
-      <div class="who">
-        <div class="avatar" aria-hidden="true">RS</div>
-        <div><h2>Rohan Sharma</h2><p class="role">Designer</p><span class="badge">Editor</span></div>
-      </div>
-      <dl>
-        <dt>Aadhaar</dt><dd><span class="mono" data-value="XXXX XXXX 1190" data-mask="XXXX XXXX ••••">XXXX XXXX ••••</span><button class="reveal" type="button">Reveal</button></dd>
-        <dt>Phone</dt><dd><span class="mono" data-value="+91 77XXX 20391" data-mask="+91 •••••• ••••">+91 •••••• ••••</span><button class="reveal" type="button">Reveal</button></dd>
-        <dt>Email</dt><dd>rohan.s@example.com</dd>
-        <dt>City</dt><dd>Lucknow</dd>
-      </dl>
-      <div class="files"><span>Brand-kit.zip</span><span>Logo-v4.svg</span></div>
-      <p class="note">Owns the brand refresh. Review feedback due Friday.</p>
-      <p class="foot">Last active yesterday · 27 files</p>
-    </article>
+    <div class="stats">
+      <div class="stat"><span class="ico"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.9-4 4-6 8-6s7.1 2 8 6"/></svg></span><div><strong>3</strong><span>People</span></div></div>
+      <div class="stat"><span class="ico"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4"/></svg></span><div><strong>43</strong><span>Linked files</span></div></div>
+      <div class="stat"><span class="ico"><svg class="icon" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><strong>5</strong><span>Active share links</span></div></div>
+    </div>
 
-    <article class="pcard">
-      <div class="who">
-        <div class="avatar" aria-hidden="true">MK</div>
-        <div><h2>Meera Kapoor</h2><p class="role">Finance analyst</p><span class="badge">Viewer</span></div>
-      </div>
-      <dl>
-        <dt>Aadhaar</dt><dd><span class="mono" data-value="XXXX XXXX 7735" data-mask="XXXX XXXX ••••">XXXX XXXX ••••</span><button class="reveal" type="button">Reveal</button></dd>
-        <dt>Phone</dt><dd><span class="mono" data-value="+91 90XXX 44018" data-mask="+91 •••••• ••••">+91 •••••• ••••</span><button class="reveal" type="button">Reveal</button></dd>
-        <dt>Email</dt><dd>meera.k@example.com</dd>
-        <dt>City</dt><dd>Delhi</dd>
-      </dl>
-      <div class="files"><span>Budget-2027.xlsx</span></div>
-      <p class="note">Read-only access. Requested access to the audit folder.</p>
-      <p class="foot">Last active 3 days ago · 4 files</p>
-    </article>
+    <div class="toolbar">
+      <label class="search">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+        <input id="people-search" type="search" placeholder="Search by name, role or city" aria-label="Search profiles">
+      </label>
+      <span class="count" id="people-count" aria-live="polite">3 people</span>
+    </div>
+
+    <div class="people">
+      <article class="pcard">
+        <div class="who">
+          <div class="avatar" aria-hidden="true">AV</div>
+          <div><h2>Asha Verma</h2><p class="role">Project lead · Kanpur</p><span class="badge">Admin</span></div>
+        </div>
+        <dl>
+          <dt>Aadhaar</dt><dd><span class="mono" data-value="XXXX XXXX 4821" data-mask="XXXX XXXX ••••">XXXX XXXX ••••</span><button class="reveal" type="button" aria-pressed="false">Reveal</button></dd>
+          <dt>Phone</dt><dd><span class="mono" data-value="+91 98XXX 10452" data-mask="+91 •••••• ••••">+91 •••••• ••••</span><button class="reveal" type="button" aria-pressed="false">Reveal</button></dd>
+          <dt>Email</dt><dd>asha.verma@example.com</dd>
+          <dt>City</dt><dd>Kanpur</dd>
+        </dl>
+        <div class="files"><span>Contract-2027.pdf</span><span>Team-photo.jpg</span></div>
+        <p class="note">Approved the Q1 budget review. Prefers email for updates.</p>
+        <p class="foot">Last active today · 12 files</p>
+      </article>
+
+      <article class="pcard">
+        <div class="who">
+          <div class="avatar" aria-hidden="true">RS</div>
+          <div><h2>Rohan Sharma</h2><p class="role">Designer · Lucknow</p><span class="badge">Editor</span></div>
+        </div>
+        <dl>
+          <dt>Aadhaar</dt><dd><span class="mono" data-value="XXXX XXXX 1190" data-mask="XXXX XXXX ••••">XXXX XXXX ••••</span><button class="reveal" type="button" aria-pressed="false">Reveal</button></dd>
+          <dt>Phone</dt><dd><span class="mono" data-value="+91 77XXX 20391" data-mask="+91 •••••• ••••">+91 •••••• ••••</span><button class="reveal" type="button" aria-pressed="false">Reveal</button></dd>
+          <dt>Email</dt><dd>rohan.s@example.com</dd>
+          <dt>City</dt><dd>Lucknow</dd>
+        </dl>
+        <div class="files"><span>Brand-kit.zip</span><span>Logo-v4.svg</span></div>
+        <p class="note">Owns the brand refresh. Review feedback due Friday.</p>
+        <p class="foot">Last active yesterday · 27 files</p>
+      </article>
+
+      <article class="pcard">
+        <div class="who">
+          <div class="avatar" aria-hidden="true">MK</div>
+          <div><h2>Meera Kapoor</h2><p class="role">Finance analyst · Delhi</p><span class="badge amber">Viewer</span></div>
+        </div>
+        <dl>
+          <dt>Aadhaar</dt><dd><span class="mono" data-value="XXXX XXXX 7735" data-mask="XXXX XXXX ••••">XXXX XXXX ••••</span><button class="reveal" type="button" aria-pressed="false">Reveal</button></dd>
+          <dt>Phone</dt><dd><span class="mono" data-value="+91 90XXX 44018" data-mask="+91 •••••• ••••">+91 •••••• ••••</span><button class="reveal" type="button" aria-pressed="false">Reveal</button></dd>
+          <dt>Email</dt><dd>meera.k@example.com</dd>
+          <dt>City</dt><dd>Delhi</dd>
+        </dl>
+        <div class="files"><span>Budget-2027.xlsx</span></div>
+        <p class="note">Read-only access. Requested access to the audit folder.</p>
+        <p class="foot">Last active 3 days ago · 4 files</p>
+      </article>
+    </div>
+    <div class="empty" id="people-empty">No one matches that search. Try a name, role or city.</div>
   </main>
+
   <footer>
-  <span>© MyFileHub</span>
-  <span><a href="profiles.html">Profiles</a> · <a href="browse.html">Browse</a> · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Support</a></span>
-</footer>
+    <span>© MyFileHub</span>
+    <span><a href="profiles.html">Profiles</a> · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Support</a></span>
+  </footer>
 </div>
 <script src="script.js" defer></script>
 </body>
