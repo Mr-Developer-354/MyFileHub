@@ -37,7 +37,7 @@ h2{font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:750}
 h3{font-size:1.15rem;font-weight:700}
 p{margin:0}
 em{font-style:normal;color:var(--accent)}
-.wrap{max-width:1140px;margin:0 auto}
+.wrap{max-width:1600px;margin:0 auto;width:100%}
 .eyebrow{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .lead{font-size:1.1rem;color:var(--muted);margin-top:20px;max-width:52ch}
 .icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
