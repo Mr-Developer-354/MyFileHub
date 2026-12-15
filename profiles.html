@@ -2,46 +2,19 @@
 <title>MyFileHub profiles</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230f766e%27/%3E%3Cpath d=%27M8 11a3 3 0 0 1 3-3h5l2 2h3a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z%27 fill=%27%23fbbf24%27/%3E%3C/svg%3E">
 <meta name="claude:search" content="Profile card page for MyFileHub showing sample people with role, masked ID, contact details that reveal on click, linked files and notes. Uses fictional example data. Teal and amber design with light and dark themes.">
+<link rel="stylesheet" href="styles.css">
 <style>
-/* Layout: a header, then a responsive grid of profile cards. Identifiers stay masked until revealed. */
-:root{
-  --bg:#f4f7f5;--surface:#ffffff;--ink:#0d2b2a;--muted:#4f6b68;--line:#d5e2de;
-  --teal:#0f766e;--teal-soft:#d7efeb;--amber:#f59e0b;--amber-ink:#7a4a00;
-  --shadow:0 18px 40px -26px rgba(13,43,42,.35);
-  color-scheme:light;
-  --display:"Bricolage Grotesque",system-ui,sans-serif;
-  --body:"IBM Plex Sans",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#081816;--surface:#0f2624;--ink:#e8f5f1;--muted:#9bbcb5;--line:#1f3f3b;
-    --teal:#5eead4;--teal-soft:#123b37;--amber:#fbbf24;--amber-ink:#fde68a;
-    --shadow:0 18px 40px -26px rgba(0,0,0,.7);color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#081816;--surface:#0f2624;--ink:#e8f5f1;--muted:#9bbcb5;--line:#1f3f3b;
-  --teal:#5eead4;--teal-soft:#123b37;--amber:#fbbf24;--amber-ink:#fde68a;
-  --shadow:0 18px 40px -26px rgba(0,0,0,.7);color-scheme:dark;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 14.5px/1.55 var(--body);
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
-.wrap{max-width:1080px;margin:0 auto}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+/* Profiles page: header title, notice, profile cards */
 h1{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;letter-spacing:-.02em}
 h2{font-size:1.25rem;font-weight:700}
-p{margin:0}
-.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+h1,h2{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end;margin:40px 0 28px}
 .head p{color:var(--muted);margin-top:10px;max-width:52ch}
 .title-row{display:flex;align-items:center;gap:16px}
-.head-icon{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;flex:none;
-  background:linear-gradient(145deg,var(--teal),#0b5f58);color:#fbbf24;box-shadow:0 14px 28px -14px rgba(15,118,110,.7)}
+.head-icon{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,var(--teal),#0b5f58);color:#fbbf24;box-shadow:0 14px 28px -14px rgba(15,118,110,.7)}
 .head-icon svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .notice{font-size:12.5px;color:var(--amber-ink);background:#fde68a2e;border:1px solid #fde68a80;border-radius:12px;padding:10px 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;padding-bottom:48px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
 .who{display:flex;gap:14px;align-items:center}
 .avatar{width:56px;height:56px;border-radius:16px;background:var(--teal);color:#f2fffb;display:grid;place-items:center;font:800 18px var(--display);flex:none}
@@ -58,8 +31,6 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums
 .files span{font:500 12px var(--mono);padding:5px 9px;border-radius:9px;background:var(--bg);border:1px solid var(--line)}
 .note{font-size:13px;color:var(--muted)}
 .foot{font-size:12px;color:var(--muted);margin-top:auto}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.brand{display:flex;align-items:center;gap:10px;font:800 1.1rem var(--display);text-decoration:none;color:var(--ink)}.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center;color:#fff}.brand-mark svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:14px 20px;font-size:14px;color:var(--muted)}.nav a{text-decoration:none;color:inherit}.nav a:hover,.nav a[aria-current=page]{color:var(--ink)}.nav a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--amber)}@media (max-width:640px){.nav{gap:14px;font-size:13px}.top{padding-block:12px}}
-footer{padding:36px 0 48px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media (prefers-reduced-motion: no-preference){.card{transition:transform .2s ease}.card:hover{transform:translateY(-2px)}}
 </style>
 
@@ -144,15 +115,4 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px;display:flex;flex-w
   </footer>
 </div>
 
-<script>
-/* Each reveal button swaps a masked identifier for its example value and back. */
-document.querySelectorAll('.reveal').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    var span = btn.parentElement.querySelector('[data-value]');
-    var shown = btn.getAttribute('aria-pressed') === 'true';
-    span.textContent = shown ? span.dataset.mask : span.dataset.value;
-    btn.textContent = shown ? 'Reveal' : 'Hide';
-    btn.setAttribute('aria-pressed', String(!shown));
-  });
-});
-</script>
+<script src="script.js" defer></script>

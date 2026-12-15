@@ -1,82 +1,19 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>MyFileHub</title>
 <meta name="claude:search" content="MyFileHub landing page for a personal and team file hub. Upload, organize, search, share and version files in one place. Sections for features, workflow, a sample file browser and a call to action. Styled like a modern file manager website with light and dark themes.">
+<link rel="stylesheet" href="styles.css">
 <style>
-/* Layout: one hero, a bento feature grid, a working file-browser mockup, a three-step flow, and a closing band. */
-:root{
-  --bg:#f4f7f5;
-  --surface:#ffffff;
-  --ink:#0d2b2a;
-  --muted:#4f6b68;
-  --line:#d5e2de;
-  --teal:#0f766e;
-  --teal-soft:#d7efeb;
-  --amber:#f59e0b;
-  --amber-ink:#7a4a00;
-  --shadow:0 18px 40px -22px rgba(13,43,42,.35);
-  color-scheme:light;
-  --display:"Bricolage Grotesque",system-ui,sans-serif;
-  --body:"IBM Plex Sans",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#081816;
-    --surface:#0f2624;
-    --ink:#e8f5f1;
-    --muted:#9bbcb5;
-    --line:#1f3f3b;
-    --teal:#5eead4;
-    --teal-soft:#123b37;
-    --amber:#fbbf24;
-    --amber-ink:#fde68a;
-    --shadow:0 18px 40px -22px rgba(0,0,0,.7);
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#081816;--surface:#0f2624;--ink:#e8f5f1;--muted:#9bbcb5;--line:#1f3f3b;
-  --teal:#5eead4;--teal-soft:#123b37;--amber:#fbbf24;--amber-ink:#fde68a;
-  --shadow:0 18px 40px -22px rgba(0,0,0,.7);color-scheme:dark;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--body);
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
-img,svg{max-width:100%}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto}
-.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
-h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance}
+/* Landing page: hero, feature grid, steps and closing band */
+h1,h2,h3{font-weight:700}
 h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;letter-spacing:-.02em}
 h2{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:700;letter-spacing:-.01em}
 h3{font-size:1.15rem;font-weight:700}
-p{margin:0}
-.lede{font-size:1.1rem;color:var(--muted);max-width:52ch}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.2rem;border-radius:12px;font:600 15px var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer}
-.btn-primary{background:var(--amber);color:#1b1300}
-.btn-ghost{border-color:var(--line);background:var(--surface);color:var(--ink)}
-.btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-.icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-
-/* Top bar */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.brand{display:flex;align-items:center;gap:10px;font:800 1.1rem var(--display);text-decoration:none}
-.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center;color:#fff}
-.brand-mark .icon{width:18px;height:18px}
-.nav{display:flex;gap:20px;font-size:14px;color:var(--muted)}
-.nav a{text-decoration:none}
-.nav a:hover{color:var(--ink)}
-@media (max-width:640px){.nav{gap:14px;font-size:13px;flex-wrap:wrap;justify-content:flex-end}.top{padding-block:12px}}
-
-/* Hero */
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:36px 0 64px}
 .hero h1 span{color:var(--teal)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .chip{font:500 13px var(--body);padding:6px 12px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
 @media (max-width:860px){.hero{grid-template-columns:1fr}}
-
-/* Hero panel (example file browser) */
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
 .panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
 .dots{display:flex;gap:6px}
@@ -93,8 +30,6 @@ p{margin:0}
 .tag.ok{background:var(--teal-soft);color:var(--teal)}
 .panel-foot{display:flex;justify-content:space-between;padding:12px 18px;font-size:12px;color:var(--muted);background:var(--bg)}
 .caption{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
-
-/* Feature bento */
 section{padding:64px 0}
 .section-head{display:flex;flex-direction:column;gap:12px;margin-bottom:36px;max-width:640px}
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
@@ -107,27 +42,19 @@ section{padding:64px 0}
 .card.feature p{color:#d2f5ee}
 .card.feature .ico{background:#ffffff26;color:#fff}
 @media (max-width:860px){.span-3,.span-2{grid-column:span 6}}
-
-/* Steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;padding:0;margin:0}
 .steps li{border-top:2px solid var(--teal);padding-top:18px}
 .steps .step-label{font:600 12px var(--mono);color:var(--amber-ink);letter-spacing:.08em}
 .steps h3{margin:8px 0 6px}
 .steps p{color:var(--muted);font-size:14.5px}
 @media (max-width:860px){.steps{grid-template-columns:1fr}}
-
-/* Closing band */
 .band{background:var(--ink);color:var(--bg);border-radius:24px;padding:48px 40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 .band h2{color:var(--bg)}
 .band p{color:var(--bg);opacity:.75;margin-top:10px;max-width:48ch}
-.band .btn-primary{background:var(--amber);color:#1b1300}
 @media (max-width:640px){.band{padding:32px 24px}}
-
-footer{padding:36px 0 48px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-
 @media (prefers-reduced-motion: no-preference){
   .panel{animation:rise .7s ease both}
-  @keyframes rise{from{transform:translateY(12px);opacity:.0}to{transform:none;opacity:1}}
+  @keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
 }
 </style>
 
