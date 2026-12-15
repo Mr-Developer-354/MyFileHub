@@ -59,14 +59,14 @@ p{margin:0}
 .icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* Top bar */
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .brand{display:flex;align-items:center;gap:10px;font:800 1.1rem var(--display);text-decoration:none}
 .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center;color:#fff}
 .brand-mark .icon{width:18px;height:18px}
 .nav{display:flex;gap:20px;font-size:14px;color:var(--muted)}
 .nav a{text-decoration:none}
 .nav a:hover{color:var(--ink)}
-@media (max-width:640px){.nav{display:none}}
+@media (max-width:640px){.nav{gap:14px;font-size:13px;flex-wrap:wrap;justify-content:flex-end}.top{padding-block:12px}}
 
 /* Hero */
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:36px 0 64px}
