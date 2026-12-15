@@ -178,7 +178,7 @@ dd{margin:0;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;o
 .status.off{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
 
 /* ---------- Table toolbar ---------- */
-.tbl-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.tbl-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:56px 0 16px}
 .tbl-bar .count{margin:0}
 .tbl-tools{display:flex;flex-wrap:wrap;gap:10px}
 .select-wrap select{appearance:none;font:600 14px var(--display);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 40px 10px 14px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
