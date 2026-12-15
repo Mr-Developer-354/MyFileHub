@@ -16,6 +16,13 @@
       "description": "Profiles of the people who use MyFileHub, with roles, linked files and masked identifiers.",
       "content": "profiles.html",
       "header_extra": "people-search.html"
+    },
+    {
+      "file": "details.html",
+      "label": "Details",
+      "title": "Details",
+      "description": "A table of everyone in MyFileHub with roles, cities, masked identifiers, linked files and status.",
+      "content": "details.html"
     }
   ],
   "footer_links": [

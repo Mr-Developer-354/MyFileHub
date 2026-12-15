@@ -162,3 +162,17 @@ dd{margin:0;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;o
 .site-header .search input{font-size:14px;padding:10px 0}
 .count{display:block;margin-bottom:20px}
 @media (max-width:640px){.site-header{flex-wrap:wrap}.site-header .header-tools{order:3;width:100%;flex:1 1 100%;padding-bottom:4px}}
+
+/* ---------- Details table ---------- */
+.table-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.data-table{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
+.data-table th,.data-table td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.data-table thead th{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);position:sticky;top:0}
+.data-table tbody tr:last-child td{border-bottom:0}
+.data-table tbody tr:hover td{background:var(--surface-2)}
+.data-table td.mono{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.status{font:600 12px var(--display);padding:4px 10px;border-radius:999px}
+.status.ok{background:var(--accent-soft);color:var(--accent-ink)}
+.status.warn{background:var(--gold-soft);color:var(--gold-ink)}
+.status.off{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
