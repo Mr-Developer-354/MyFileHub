@@ -32,3 +32,33 @@ document.querySelectorAll('.reveal').forEach(function (btn) {
   input.addEventListener('input', apply);
   apply();
 })();
+
+// 4. Details table: filter by status and sort by name.
+(function () {
+  var table = document.querySelector('.data-table');
+  var filter = document.getElementById('status-filter');
+  var sort = document.getElementById('row-sort');
+  var count = document.getElementById('row-count');
+  if (!table || !filter || !sort) return;
+  var tbody = table.tBodies[0];
+  var original = Array.prototype.slice.call(tbody.rows);
+  function apply() {
+    var status = filter.value;
+    var rows = original.slice();
+    if (sort.value === 'name') {
+      rows.sort(function (a, b) {
+        return a.cells[0].textContent.localeCompare(b.cells[0].textContent);
+      });
+    }
+    var shown = 0;
+    rows.forEach(function (row) {
+      var match = status === 'all' || row.dataset.status === status;
+      row.hidden = !match;
+      if (match) shown++;
+      tbody.appendChild(row);
+    });
+    if (count) count.textContent = shown + (shown === 1 ? ' row' : ' rows');
+  }
+  filter.addEventListener('change', apply);
+  sort.addEventListener('change', apply);
+})();

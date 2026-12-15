@@ -6,6 +6,28 @@
       <p class="notice">Example data only. All names and numbers are fictional.</p>
     </header>
 
+    <div class="tbl-bar">
+      <span class="count" id="row-count" aria-live="polite">6 rows</span>
+      <div class="tbl-tools">
+        <label class="select-wrap">
+          <span class="sr-only">Filter by status</span>
+          <select id="status-filter">
+            <option value="all">All statuses</option>
+            <option value="active">Active</option>
+            <option value="pending">Pending</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </label>
+        <label class="select-wrap">
+          <span class="sr-only">Sort rows</span>
+          <select id="row-sort">
+            <option value="default">Default order</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
     <div class="table-card">
       <div class="table-scroll" role="region" aria-label="Details table" tabindex="0">
         <table class="data-table">
@@ -21,14 +43,13 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>Asha Verma</td><td>Project lead</td><td>Kanpur</td><td class="mono">XXXX XXXX 4821</td><td class="mono">+91 98XXX 10452</td><td>12</td><td><span class="status ok">Active</span></td></tr>
-            <tr><td>Rohan Sharma</td><td>Designer</td><td>Lucknow</td><td class="mono">XXXX XXXX 1190</td><td class="mono">+91 77XXX 20391</td><td>27</td><td><span class="status ok">Active</span></td></tr>
-            <tr><td>Meera Kapoor</td><td>Finance analyst</td><td>Delhi</td><td class="mono">XXXX XXXX 7735</td><td class="mono">+91 90XXX 44018</td><td>4</td><td><span class="status warn">Pending</span></td></tr>
-            <tr><td>Imran Qureshi</td><td>Field coordinator</td><td>Varanasi</td><td class="mono">XXXX XXXX 6602</td><td class="mono">+91 81XXX 55127</td><td>9</td><td><span class="status ok">Active</span></td></tr>
-            <tr><td>Priya Nair</td><td>Support lead</td><td>Kochi</td><td class="mono">XXXX XXXX 3348</td><td class="mono">+91 94XXX 70219</td><td>18</td><td><span class="status ok">Active</span></td></tr>
-            <tr><td>Vikram Singh</td><td>Archivist</td><td>Jaipur</td><td class="mono">XXXX XXXX 9014</td><td class="mono">+91 99XXX 83306</td><td>31</td><td><span class="status off">Inactive</span></td></tr>
+            <tr data-status="active"><td>Asha Verma</td><td>Project lead</td><td>Kanpur</td><td class="mono">XXXX XXXX 4821</td><td class="mono">+91 98XXX 10452</td><td>12</td><td><span class="status ok">Active</span></td></tr>
+            <tr data-status="active"><td>Rohan Sharma</td><td>Designer</td><td>Lucknow</td><td class="mono">XXXX XXXX 1190</td><td class="mono">+91 77XXX 20391</td><td>27</td><td><span class="status ok">Active</span></td></tr>
+            <tr data-status="pending"><td>Meera Kapoor</td><td>Finance analyst</td><td>Delhi</td><td class="mono">XXXX XXXX 7735</td><td class="mono">+91 90XXX 44018</td><td>4</td><td><span class="status warn">Pending</span></td></tr>
+            <tr data-status="active"><td>Imran Qureshi</td><td>Field coordinator</td><td>Varanasi</td><td class="mono">XXXX XXXX 6602</td><td class="mono">+91 81XXX 55127</td><td>9</td><td><span class="status ok">Active</span></td></tr>
+            <tr data-status="active"><td>Priya Nair</td><td>Support lead</td><td>Kochi</td><td class="mono">XXXX XXXX 3348</td><td class="mono">+91 94XXX 70219</td><td>18</td><td><span class="status ok">Active</span></td></tr>
+            <tr data-status="inactive"><td>Vikram Singh</td><td>Archivist</td><td>Jaipur</td><td class="mono">XXXX XXXX 9014</td><td class="mono">+91 99XXX 83306</td><td>31</td><td><span class="status off">Inactive</span></td></tr>
           </tbody>
         </table>
       </div>
     </div>
-    <p class="count">6 rows</p>
