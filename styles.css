@@ -155,3 +155,10 @@ dd{margin:0;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;o
 @media (max-width:760px){.stats{grid-template-columns:1fr}}
 
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Header search (pages that opt in) ---------- */
+.site-header .header-tools{flex:0 1 300px;min-width:0}
+.site-header .search{flex:1 1 auto;max-width:none;padding:0 14px;border-radius:999px}
+.site-header .search input{font-size:14px;padding:10px 0}
+.count{display:block;margin-bottom:20px}
+@media (max-width:640px){.site-header{flex-wrap:wrap}.site-header .header-tools{order:3;width:100%;flex:1 1 100%;padding-bottom:4px}}
