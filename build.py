@@ -20,6 +20,13 @@ config = json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))
 layout = (SRC / "layout.html").read_text(encoding="utf-8")
 site = config["site_name"]
 
+# Version the shared files by content hash, so browsers fetch fresh copies after each build.
+import hashlib
+def asset_version(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+CSS_V = asset_version(SRC / "styles.css")
+JS_V = asset_version(SRC / "app.js")
+
 
 def nav_html(current_file):
     links = []
@@ -45,6 +52,8 @@ for page in config["pages"]:
     extra = page.get("header_extra")
     extra_html = (SRC / "partials" / extra).read_text(encoding="utf-8").rstrip() if extra else ""
     out = (layout
+           .replace('href="styles.css"', f'href="styles.css?v={CSS_V}"')
+           .replace('src="app.js"', f'src="app.js?v={JS_V}"')
            .replace("{{title}}", title_for(page))
            .replace("{{description}}", page["description"])
            .replace("{{site_name}}", site)
