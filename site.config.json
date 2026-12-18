@@ -23,6 +23,13 @@
       "title": "Details",
       "description": "A table of everyone in MyFileHub with roles, cities, masked identifiers, linked files and status.",
       "content": "details.html"
+    },
+    {
+      "file": "shortcuts.html",
+      "label": "Shortcuts",
+      "title": "Shortcuts",
+      "description": "Keyboard shortcuts for Windows, Chrome, Camtasia, Balsamiq and common commands, one tab per app.",
+      "content": "shortcuts.html"
     }
   ],
   "footer_links": [
