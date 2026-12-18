@@ -203,3 +203,14 @@ dd{margin:0;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;o
   .tablist::-webkit-scrollbar{display:none}
   .tab{width:auto;white-space:nowrap}
 }
+
+/* ---------- Compact shortcut tables ---------- */
+.shortcut-table{font-size:14px;line-height:1.4}
+.shortcut-table th,.shortcut-table td{padding:8px 14px}
+.shortcut-table thead th{padding:9px 14px;font-size:11px}
+.shortcut-table tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--surface-2) 60%,transparent)}
+.shortcut-table td:first-child{width:34%}
+.data-table td.keys{font-size:12.5px;line-height:1.45}
+.group-row th{padding:6px 14px;font-size:11px;background:var(--accent-soft)}
+.tab{padding:9px 12px;font-size:14px}
+.tablist{gap:4px}
