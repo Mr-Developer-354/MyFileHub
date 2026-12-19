@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=e2e80f5bc1">
+<link rel="stylesheet" href="styles.css?v=c292d4afa0">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,66 +29,53 @@
   </header>
 
   <main id="main">
-    <section class="docs" data-tabs>
-      <div class="tbl-bar">
-        <div class="seg-list" role="tablist" aria-label="Document type">
-          <button class="seg-tab" type="button" role="tab" id="tab-aadhaar" aria-controls="panel-aadhaar" aria-selected="true" tabindex="0">Aadhaar Card</button>
-          <button class="seg-tab" type="button" role="tab" id="tab-voter" aria-controls="panel-voter" aria-selected="false" tabindex="-1">Voter Card</button>
-          <button class="seg-tab" type="button" role="tab" id="tab-pan" aria-controls="panel-pan" aria-selected="false" tabindex="-1">PAN Card</button>
-        </div>
+    <div class="tbl-bar">
+      <span class="count" id="row-count" aria-live="polite">6 rows</span>
+      <div class="tbl-tools">
+        <label class="select-wrap">
+          <span class="sr-only">Filter by status</span>
+          <select id="status-filter">
+            <option value="all">All statuses</option>
+            <option value="active">Active</option>
+            <option value="pending">Pending</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </label>
+        <label class="select-wrap">
+          <span class="sr-only">Sort rows</span>
+          <select id="row-sort">
+            <option value="default">Default order</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
       </div>
+    </div>
 
-      <div class="tab-panel" role="tabpanel" id="panel-aadhaar" aria-labelledby="tab-aadhaar">
-        <div class="table-card">
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Aadhaar Card details">
-            <table class="data-table doc-table">
-              <thead><tr><th scope="col">Detail</th><th scope="col">Information</th></tr></thead>
-              <tbody>
-                <tr><td>Issued by</td><td>Unique Identification Authority of India (UIDAI), Government of India</td></tr>
-                <tr><td>Number format</td><td>12 digits</td></tr>
-                <tr><td>Commonly used for</td><td>Proof of identity and address</td></tr>
-                <tr><td>Where to get it</td><td>Aadhaar enrolment centres, or the Aadhaar app and uidai.gov.in</td></tr>
-                <tr><td>Safe sharing</td><td>Share a masked copy that shows only the last four digits, and only with organisations that need it</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+    <div class="table-card">
+      <div class="table-scroll" role="region" aria-label="Details table" tabindex="0">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Role</th>
+              <th scope="col">City</th>
+              <th scope="col">ID number</th>
+              <th scope="col">Phone</th>
+              <th scope="col">Files</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-status="active"><td>Asha Verma</td><td>Project lead</td><td>Kanpur</td><td class="mono">XXXX XXXX 4821</td><td class="mono">+91 98XXX 10452</td><td>12</td><td><span class="status ok">Active</span></td></tr>
+            <tr data-status="active"><td>Rohan Sharma</td><td>Designer</td><td>Lucknow</td><td class="mono">XXXX XXXX 1190</td><td class="mono">+91 77XXX 20391</td><td>27</td><td><span class="status ok">Active</span></td></tr>
+            <tr data-status="pending"><td>Meera Kapoor</td><td>Finance analyst</td><td>Delhi</td><td class="mono">XXXX XXXX 7735</td><td class="mono">+91 90XXX 44018</td><td>4</td><td><span class="status warn">Pending</span></td></tr>
+            <tr data-status="active"><td>Imran Qureshi</td><td>Field coordinator</td><td>Varanasi</td><td class="mono">XXXX XXXX 6602</td><td class="mono">+91 81XXX 55127</td><td>9</td><td><span class="status ok">Active</span></td></tr>
+            <tr data-status="active"><td>Priya Nair</td><td>Support lead</td><td>Kochi</td><td class="mono">XXXX XXXX 3348</td><td class="mono">+91 94XXX 70219</td><td>18</td><td><span class="status ok">Active</span></td></tr>
+            <tr data-status="inactive"><td>Vikram Singh</td><td>Archivist</td><td>Jaipur</td><td class="mono">XXXX XXXX 9014</td><td class="mono">+91 99XXX 83306</td><td>31</td><td><span class="status off">Inactive</span></td></tr>
+          </tbody>
+        </table>
       </div>
-
-      <div class="tab-panel" role="tabpanel" id="panel-voter" aria-labelledby="tab-voter" hidden>
-        <div class="table-card">
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Voter Card details">
-            <table class="data-table doc-table">
-              <thead><tr><th scope="col">Detail</th><th scope="col">Information</th></tr></thead>
-              <tbody>
-                <tr><td>Issued by</td><td>Election Commission of India</td></tr>
-                <tr><td>Number format</td><td>EPIC number, 10 characters</td></tr>
-                <tr><td>Commonly used for</td><td>Proof of identity for voting</td></tr>
-                <tr><td>How to apply</td><td>Form 6 for a new registration. Form 8 for corrections or a change of address.</td></tr>
-                <tr><td>Safe sharing</td><td>Share only when an office requires it, and do not post a copy publicly</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="tab-panel" role="tabpanel" id="panel-pan" aria-labelledby="tab-pan" hidden>
-        <div class="table-card">
-          <div class="table-scroll" tabindex="0" role="region" aria-label="PAN Card details">
-            <table class="data-table doc-table">
-              <thead><tr><th scope="col">Detail</th><th scope="col">Information</th></tr></thead>
-              <tbody>
-                <tr><td>Issued by</td><td>Income Tax Department of India</td></tr>
-                <tr><td>Number format</td><td>10 characters in the pattern AAAAA9999A</td></tr>
-                <tr><td>Commonly used for</td><td>Tax filing and financial transactions</td></tr>
-                <tr><td>How to apply</td><td>Through the NSDL or UTIITSL e-PAN portals</td></tr>
-                <tr><td>Safe sharing</td><td>Share only with banks and tax authorities, and never post it publicly</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">

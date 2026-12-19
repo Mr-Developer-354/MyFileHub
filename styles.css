@@ -214,13 +214,3 @@ dd{margin:0;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;o
 .group-row th{padding:6px 14px;font-size:11px;background:var(--accent-soft)}
 .tab{padding:9px 12px;font-size:14px}
 .tablist{gap:4px}
-
-/* ---------- Document guide (Details page) ---------- */
-.docs .tbl-bar{margin:0 0 16px}
-.seg-list{display:inline-flex;flex-wrap:wrap;gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
-.seg-tab{font:650 14px var(--display);color:var(--muted);background:transparent;border:0;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .15s ease,color .15s ease}
-.seg-tab:hover{color:var(--ink)}
-.seg-tab[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
-.doc-table{min-width:520px}
-.doc-table td:first-child{width:30%;color:var(--muted);font-weight:600}
-.doc-table td{white-space:normal}
