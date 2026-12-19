@@ -54,20 +54,20 @@ em{font-style:normal;color:var(--accent)}
 
 /* ---------- Site header and footer (on every page) ---------- */
 .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:16px 0;margin:0 calc(-1*max(18px,env(safe-area-inset-left,0px)));
+  padding:10px 0;margin:0 calc(-1*max(18px,env(safe-area-inset-left,0px)));
   padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));
   background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font:800 1.1rem var(--display);text-decoration:none;letter-spacing:-.01em}
-.brand-mark{width:36px;height:36px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:var(--on-accent)}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:var(--on-accent)}
 .brand-mark svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .site-nav{display:flex;gap:4px;padding:0;border:0;background:none}
-.site-nav a{font-size:15px;font-weight:650;text-decoration:none;color:var(--ink);padding:9px 18px;border-radius:999px}
+.site-nav a{font-size:14px;font-weight:650;text-decoration:none;color:var(--ink);padding:6px 14px;border-radius:999px}
 .site-nav a:hover{color:var(--ink)}
 .site-nav a[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
 .site-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:36px 0 48px;margin-top:40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 .site-footer a{text-decoration:none}
 .site-footer a:hover{color:var(--ink)}
-@media (max-width:640px){.site-nav a{padding:7px 11px;font-size:13px}.site-header{padding-block:12px}}
+@media (max-width:640px){.site-nav a{padding:7px 11px;font-size:13px}.site-header{padding-block:8px}}
 
 /* ---------- Layout building blocks (reuse on new pages) ---------- */
 .section{padding:88px 0}
