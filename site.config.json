@@ -10,6 +10,13 @@
       "content": "home.html"
     },
     {
+      "file": "health.html",
+      "label": "Health",
+      "title": "Health",
+      "description": "A health guide to reducing belly fat: causes, how to measure, fat-burning foods, daily habits, cardio and core exercises.",
+      "content": "health.html"
+    },
+    {
       "file": "profiles.html",
       "label": "Profiles",
       "title": "Profiles",
