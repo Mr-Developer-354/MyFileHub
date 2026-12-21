@@ -49,7 +49,7 @@ em{font-style:italic;color:var(--gold)}
 /* ---------- Site header (glass navy bar) and footer ---------- */
 .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;
   margin:12px auto 0;padding:10px 12px 10px 22px;border-radius:999px;max-width:1200px;
-  background:rgba(11,26,51,.72);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  background:rgba(11,26,51,.94);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
   border:1px solid rgba(217,180,90,.25);box-shadow:0 16px 40px -18px rgba(7,15,31,.55);color:#F3EEE2}
 .brand{display:flex;align-items:center;gap:10px;font:600 1.35rem/1 var(--display);text-decoration:none;letter-spacing:.02em;white-space:nowrap;color:#fff}
 .brand-mark{width:32px;height:32px;border-radius:50%;border:1px solid var(--gold-hi);display:grid;place-items:center;color:var(--gold-hi)}
@@ -174,13 +174,13 @@ dd{margin:0;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;o
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .data-table{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
 .data-table th,.data-table td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-.data-table thead th{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--navy-2);background:#F4EFE2;position:sticky;top:0}
+.data-table thead th{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#E9D7A0;background:var(--navy-2);position:sticky;top:0;border-bottom:1px solid rgba(217,180,90,.35)}
 .data-table tbody tr:last-child td{border-bottom:0}
 .data-table tbody tr{transition:background .25s ease}
-.data-table tbody tr:hover td{background:#FFFDF7}
+.data-table tbody tr:hover td{background:#FBF5E6}
 .data-table td.mono{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
 .status{font:600 12px var(--sans);padding:5px 11px;border-radius:999px}
-.status.ok{background:var(--accent-soft);color:var(--accent-ink)}
+.status.ok{background:var(--navy);color:var(--gold-hi)}
 .status.warn{background:var(--gold-soft);color:var(--gold-ink)}
 .status.off{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
 
