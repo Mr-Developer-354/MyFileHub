@@ -310,3 +310,9 @@ dd{margin:0;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;o
 @media (max-width:1024px){
   .site-header{border-radius:0;width:100%;left:0;right:0}
 }
+
+/* Tablet and phone: hide the page scrollbar; scrolling still works */
+@media (max-width:1024px){
+  html{scrollbar-width:none;-ms-overflow-style:none}
+  html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+}
