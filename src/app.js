@@ -88,3 +88,130 @@ document.querySelectorAll('[data-tabs]').forEach(function (root) {
     });
   });
 });
+
+/* Details table: edit a row in a popup. Edits are kept in this browser only. */
+(function () {
+  var table = document.querySelector('.data-table');
+  var dlg = document.getElementById('edit-dialog');
+  var form = document.getElementById('edit-form');
+  if (!table || !dlg || !form || typeof dlg.showModal !== 'function') return;
+
+  var KEY = 'myfilehub-details-v1';
+  var STATUS = { active: ['ok', 'Active'], pending: ['warn', 'Pending'], inactive: ['off', 'Inactive'] };
+  var tbody = table.tBodies[0];
+  var rows = [].slice.call(tbody.rows);
+  var current = null;
+
+  var th = document.createElement('th');
+  th.scope = 'col';
+  var srh = document.createElement('span');
+  srh.className = 'sr-only';
+  srh.textContent = 'Actions';
+  th.appendChild(srh);
+  table.tHead.rows[0].appendChild(th);
+
+  rows.forEach(function (tr, i) {
+    tr.dataset.index = i;
+    var td = document.createElement('td');
+    td.className = 'act';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-row';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.textContent = 'Edit';
+    var s = document.createElement('span');
+    s.className = 'sr-only';
+    s.textContent = ' ' + tr.cells[0].textContent;
+    btn.appendChild(s);
+    td.appendChild(btn);
+    tr.appendChild(td);
+  });
+
+  function readRow(tr) {
+    var c = tr.cells;
+    return {
+      name: c[0].textContent, role: c[1].textContent, city: c[2].textContent,
+      id: c[3].textContent, phone: c[4].textContent, files: c[5].textContent,
+      status: tr.dataset.status || 'active'
+    };
+  }
+
+  function writeRow(tr, v) {
+    var c = tr.cells;
+    c[0].textContent = v.name;
+    c[1].textContent = v.role;
+    c[2].textContent = v.city;
+    c[3].textContent = v.id;
+    c[4].textContent = v.phone;
+    c[5].textContent = v.files;
+    tr.dataset.status = v.status;
+    var st = STATUS[v.status] || STATUS.active;
+    var span = c[6].querySelector('.status');
+    if (span) { span.className = 'status ' + st[0]; span.textContent = st[1]; }
+    var b = tr.querySelector('.btn-row .sr-only');
+    if (b) b.textContent = ' ' + v.name;
+  }
+
+  function stored() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
+  }
+
+  function saveRow(i, v) {
+    try {
+      var d = stored();
+      d[i] = v;
+      localStorage.setItem(KEY, JSON.stringify(d));
+    } catch (e) { /* storage unavailable: the edit still applies for this visit */ }
+  }
+
+  function refresh() {
+    ['status-filter', 'row-sort'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.dispatchEvent(new Event('change'));
+    });
+  }
+
+  var d = stored();
+  rows.forEach(function (tr, i) { if (d[i]) writeRow(tr, d[i]); });
+  if (Object.keys(d).length) refresh();
+
+  tbody.addEventListener('click', function (e) {
+    var b = e.target.closest('.btn-row');
+    if (!b) return;
+    current = b.closest('tr');
+    var v = readRow(current);
+    form.elements.name.value = v.name;
+    form.elements.role.value = v.role;
+    form.elements.city.value = v.city;
+    form.elements.id.value = v.id;
+    form.elements.phone.value = v.phone;
+    form.elements.files.value = v.files;
+    form.elements.status.value = v.status;
+    dlg.showModal();
+    form.elements.name.focus();
+  });
+
+  dlg.querySelectorAll('[data-close]').forEach(function (btn) {
+    btn.addEventListener('click', function () { dlg.close(); });
+  });
+
+  dlg.addEventListener('close', function () {
+    if (current) { var b = current.querySelector('.btn-row'); if (b) b.focus(); }
+    current = null;
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    if (!f.name.value.trim()) { f.name.focus(); return; }
+    var v = {
+      name: f.name.value.trim(), role: f.role.value.trim(), city: f.city.value.trim(),
+      id: f.id.value.trim(), phone: f.phone.value.trim(), files: f.files.value.trim(),
+      status: f.status.value
+    };
+    writeRow(current, v);
+    saveRow(+current.dataset.index, v);
+    refresh();
+    dlg.close();
+  });
+})();

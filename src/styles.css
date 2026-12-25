@@ -316,3 +316,25 @@ dd{margin:0;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;o
   html{scrollbar-width:none;-ms-overflow-style:none}
   html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 }
+
+/* ---------- Details: row edit button and popup ---------- */
+.data-table td.act{width:1%;white-space:nowrap;text-align:right}
+.btn-row{font:600 13px var(--sans);padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:border-color .2s ease,background .2s ease,color .2s ease}
+.btn-row:hover{border-color:var(--gold);background:var(--gold-soft);color:var(--gold-ink)}
+.edit-dialog{border:0;border-radius:24px;padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 32px);background:var(--surface);color:var(--ink);box-shadow:0 40px 80px -30px rgba(7,15,31,.6)}
+.edit-dialog::backdrop{background:rgba(7,15,31,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.edit-dialog[open]{animation:dlg-in .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes dlg-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;padding:26px 28px 6px}
+.dlg-head h2{font-size:1.9rem}
+.dlg-x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);font-size:22px;line-height:1;color:var(--ink);cursor:pointer}
+.dlg-x:hover{border-color:var(--gold);color:var(--gold-ink)}
+.dlg-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 16px;padding:18px 28px 8px;overflow:auto}
+.dlg-fields label{display:flex;flex-direction:column;gap:6px;font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dlg-fields .wide{grid-column:1/-1}
+.dlg-fields input,.dlg-fields select{font:500 15px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;outline:none;transition:border-color .2s ease,box-shadow .2s ease;min-width:0;width:100%}
+.dlg-fields .mono{font-family:var(--mono);font-size:14px}
+.dlg-fields input:focus,.dlg-fields select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,145,47,.18)}
+.dlg-foot{display:flex;justify-content:flex-end;gap:10px;padding:18px 28px 26px}
+.dlg-foot .btn{padding:13px 22px}
+@media (max-width:560px){.dlg-fields{grid-template-columns:1fr}.dlg-head{padding:22px 22px 4px}.dlg-fields{padding:14px 22px 6px}.dlg-foot{padding:16px 22px 22px}}
