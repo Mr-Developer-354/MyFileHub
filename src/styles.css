@@ -194,7 +194,7 @@ dd{margin:0;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;o
 
 /* ---------- Shortcuts page: left tab list, right details ---------- */
 .shortcuts{display:grid;grid-template-columns:240px minmax(0,1fr);gap:14px;align-items:start;padding:6px 0 48px}
-.tablist{position:static;display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:var(--shadow)}
+.tablist{position:sticky;top:96px;display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:var(--shadow)}
 .tab{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;font:600 14px var(--sans);color:var(--muted);background:transparent;border:0;border-radius:999px;padding:10px 14px;cursor:pointer;text-align:left;transition:background .2s ease,color .2s ease}
 .tab:hover{color:var(--ink);background:var(--surface-2)}
 .tab[aria-selected="true"]{background:linear-gradient(135deg,var(--gold-hi),var(--gold));color:var(--navy)}
