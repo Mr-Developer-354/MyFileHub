@@ -305,3 +305,8 @@ dd{margin:0;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;o
   .site-header{left:0;right:0;bottom:0;max-width:none;margin:0;border-radius:26px 26px 0 0;border-left:0;border-right:0;border-bottom:0;
     padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 32px -16px rgba(7,15,31,.55)}
 }
+
+/* Flat bottom bar: square corners, full width, flush with the bottom edge */
+@media (max-width:1024px){
+  .site-header{border-radius:0;width:100%;left:0;right:0}
+}
