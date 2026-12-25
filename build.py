@@ -28,13 +28,21 @@ CSS_V = asset_version(SRC / "styles.css")
 JS_V = asset_version(SRC / "app.js")
 
 
+NAV_ICONS = {
+    "index.html": '<svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+    "health.html": '<svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+    "profiles.html": '<svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 19v-1.5a3.5 3.5 0 0 0-2.5-3.35M15 4.2a3.5 3.5 0 0 1 0 6.6"/></svg>',
+    "details.html": '<svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+    "shortcuts.html": '<svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M7 14h10"/></svg>',
+}
 def nav_html(current_file):
     links = []
     for page in config["pages"]:
         if page.get("hidden_from_nav"):
             continue
         current = ' aria-current="page"' if page["file"] == current_file else ""
-        links.append(f'<a href="{page["file"]}"{current}>{page["label"]}</a>')
+        icon = NAV_ICONS.get(page["file"], "")
+        links.append(f'<a href="{page["file"]}"{current}>{icon}<span class="nav-label">{page["label"]}</span></a>')
     return "\n      ".join(links)
 
 
